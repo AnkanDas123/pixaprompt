@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){try{var t=localStorage.getItem('pixaprompt-theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prompt — Pixa Prompt</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo"><span class="brand-mark">P</span> Pixa Prompt</a>
+    <div class="navbar__links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="categories.html">Categories</a>
+      <a href="explore.html?favorites=1">Favorites</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="navbar__right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme"><span class="icon-sun">☀️</span><span class="icon-moon">🌙</span></button>
+      <button class="navbar__toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+  <div id="detailRoot" class="detail-page">
+    <nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> <span>→</span>
+      <a href="explore.html">Explore</a> <span>→</span>
+      <a id="breadcrumbCategory" href="explore.html">Category</a> <span>→</span>
+      <span id="breadcrumbTitle" class="breadcrumbs__current"></span>
+    </nav>
+
+    <div class="detail-top">
+      <div class="frame-wrap" id="detailHero"></div>
+
+      <div class="detail-info">
+        <div class="detail-info__top">
+          <span class="chip" id="detailCategoryChip"></span>
+          <button class="icon-btn" id="detailFavBtn" aria-label="Toggle favorite">☆</button>
+        </div>
+        <h1 class="detail__title" id="detailTitle"></h1>
+        <div class="detail__tags" id="detailTags"></div>
+        <p class="detail__desc" id="detailDesc"></p>
+        <div class="detail__meta-pills" id="metaPills"></div>
+
+        <div class="action-row">
+          <button class="action-pill action-pill--primary" id="actionCopy">📋 Copy Prompt</button>
+          <button class="action-pill" id="actionShare">🔗 Share</button>
+          <button class="action-pill" id="actionWhatsapp">💬 WhatsApp</button>
+          <button class="action-pill" id="actionInfo">❔ How it works</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="how-to-use" id="howToUse">
+      <h2>🎓 How to Use This Prompt</h2>
+      <div class="step-list">
+        <div class="step">
+          <span class="step__num">1</span>
+          <div class="step__title">Copy Prompt</div>
+          <div class="step__desc">Tap Copy Prompt above to grab the text.</div>
+        </div>
+        <div class="step">
+          <span class="step__num">2</span>
+          <div class="step__title">Open Your AI Tool</div>
+          <div class="step__desc">Paste into ChatGPT, Gemini, Midjourney or your favorite tool.</div>
+        </div>
+        <div class="step">
+          <span class="step__num">3</span>
+          <div class="step__title">Customize</div>
+          <div class="step__desc">Swap in your own details wherever the prompt has a placeholder.</div>
+        </div>
+        <div class="step">
+          <span class="step__num">4</span>
+          <div class="step__title">Generate Results</div>
+          <div class="step__desc">Run it and enjoy your AI-generated output.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="prompt-text-block">
+      <h2>📝 The Prompt</h2>
+      <div class="snippet-card">
+        <div class="snippet-card__head">
+          <span>PROMPT.TXT</span>
+          <button id="promptTextCopy">📋 Copy</button>
+        </div>
+        <pre class="prompt-text-block__box" id="promptTextBox"></pre>
+      </div>
+    </section>
+
+    <section class="similar-prompts" id="similarSection">
+      <h2>✨ Similar Prompts</h2>
+      <div class="prompt-grid" id="similarGrid"></div>
+    </section>
+  </div>
+
+  <div id="notFound" class="detail__not-found" style="display:none;">
+    <h2 style="margin-bottom:10px;">Prompt not found</h2>
+    <p class="muted" style="margin-bottom:20px;">It may have been removed or the link is incorrect.</p>
+    <a href="explore.html" class="btn btn--primary">Browse all prompts</a>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__mini">
+      <div class="footer__brand-mini">
+        <div class="navbar__logo"><span class="brand-mark">P</span> Pixa Prompt</div>
+        <p>Discover and copy powerful AI prompts.</p>
+      </div>
+      <nav class="footer__links-mini">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="categories.html">Categories</a>
+        <a href="explore.html?favorites=1">Favorites</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Pixa Prompt. All rights reserved.</span>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/favorites.js"></script>
+<script src="js/prompts.js"></script>
+<script src="js/prompt-detail.js"></script>
+<script>
+  document.getElementById('navToggle').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('is-open');
+  });
+</script>
+<nav class="bottom-nav" aria-label="Primary">
+  <a href="index.html" class="bottom-nav__item" data-page="index.html">
+    <span class="bottom-nav__icon">🏠</span><span class="bottom-nav__label">Home</span>
+  </a>
+  <a href="explore.html" class="bottom-nav__item" data-page="explore.html">
+    <span class="bottom-nav__icon">🧭</span><span class="bottom-nav__label">Explore</span>
+  </a>
+  <button type="button" class="bottom-nav__item" id="bottomNavSearch" aria-label="Search prompts">
+    <span class="bottom-nav__icon">🔍</span><span class="bottom-nav__label">Search</span>
+  </button>
+  <a href="categories.html" class="bottom-nav__item" data-page="categories.html">
+    <span class="bottom-nav__icon">🗂️</span><span class="bottom-nav__label">Category</span>
+  </a>
+  <a href="about.html" class="bottom-nav__item" data-page="about.html">
+    <span class="bottom-nav__icon">ℹ️</span><span class="bottom-nav__label">About</span>
+  </a>
+</nav>
+
+<script src="js/theme.js"></script>
+<script src="js/bottom-nav.js"></script>
+</body>
+</html>

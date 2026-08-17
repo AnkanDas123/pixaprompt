@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){try{var t=localStorage.getItem('pixaprompt-theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Explore Prompts — Pixa Prompt</title>
+<meta name="description" content="Search and filter AI prompts by category." />
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo"><span class="brand-mark">P</span> Pixa Prompt</a>
+    <div class="navbar__links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="explore.html" class="active">Explore</a>
+      <a href="categories.html">Categories</a>
+      <a href="explore.html?favorites=1">Favorites</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="navbar__right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme"><span class="icon-sun">☀️</span><span class="icon-moon">🌙</span></button>
+      <button class="navbar__toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-header">
+  <div class="container">
+    <h1>Explore AI Prompts</h1>
+    <p class="muted">Search across titles, descriptions, tags and categories.</p>
+  </div>
+</header>
+
+<main class="container">
+  <form class="filter-bar" id="filterBar">
+    <input type="text" id="searchInput" placeholder="Search AI prompts..." aria-label="Search prompts" />
+    <button type="submit" class="btn btn--primary btn--sm" id="searchBtn">Search</button>
+    <select id="filterCategory" aria-label="Filter by category">
+      <option value="">All categories</option>
+    </select>
+    <select id="filterSort" aria-label="Sort results">
+      <option value="newest">Newest</option>
+      <option value="popular">Popular</option>
+    </select>
+  </form>
+
+  <p class="results-count" id="resultsCount"></p>
+
+  <section class="prompt-grid" id="resultsGrid">
+    <div class="loading">Loading prompts…</div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__mini">
+      <div class="footer__brand-mini">
+        <div class="navbar__logo"><span class="brand-mark">P</span> Pixa Prompt</div>
+        <p>Discover and copy powerful AI prompts.</p>
+      </div>
+      <nav class="footer__links-mini">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="categories.html">Categories</a>
+        <a href="explore.html?favorites=1">Favorites</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Pixa Prompt. All rights reserved.</span>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/favorites.js"></script>
+<script src="js/prompts.js"></script>
+<script src="js/search.js"></script>
+<script>
+  document.getElementById('navToggle').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('is-open');
+  });
+
+  // Favorites view: ?favorites=1 shows only favorited prompts (client-side filter)
+  const isFavView = new URLSearchParams(location.search).get('favorites') === '1';
+
+  async function initExplore() {
+    initSearchPage();
+    if (isFavView) {
+      document.querySelector('.page-header h1').textContent = 'Your Favorites';
+      const grid = document.getElementById('resultsGrid');
+      const ids = Favorites.getAll();
+      const all = await DB.getPrompts({ limit: 500 });
+      const favs = all.filter(p => ids.includes(p.id));
+      cachePrompts(favs);
+      if (!favs.length) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state__icon">☆</div>
+            <h3>No saved prompts yet.</h3>
+            <p>Save prompts you want to come back to later.</p>
+          </div>`;
+      } else {
+        renderPromptGrid(grid, favs);
+      }
+      document.getElementById('resultsCount').textContent = `${favs.length} favorite${favs.length === 1 ? '' : 's'}`;
+      document.querySelector('.filter-bar').style.display = 'none';
+    }
+  }
+  initExplore();
+</script>
+<nav class="bottom-nav" aria-label="Primary">
+  <a href="index.html" class="bottom-nav__item" data-page="index.html">
+    <span class="bottom-nav__icon">🏠</span><span class="bottom-nav__label">Home</span>
+  </a>
+  <a href="explore.html" class="bottom-nav__item" data-page="explore.html">
+    <span class="bottom-nav__icon">🧭</span><span class="bottom-nav__label">Explore</span>
+  </a>
+  <button type="button" class="bottom-nav__item" id="bottomNavSearch" aria-label="Search prompts">
+    <span class="bottom-nav__icon">🔍</span><span class="bottom-nav__label">Search</span>
+  </button>
+  <a href="categories.html" class="bottom-nav__item" data-page="categories.html">
+    <span class="bottom-nav__icon">🗂️</span><span class="bottom-nav__label">Category</span>
+  </a>
+  <a href="about.html" class="bottom-nav__item" data-page="about.html">
+    <span class="bottom-nav__icon">ℹ️</span><span class="bottom-nav__label">About</span>
+  </a>
+</nav>
+
+<script src="js/theme.js"></script>
+<script src="js/bottom-nav.js"></script>
+</body>
+</html>

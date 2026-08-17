@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){try{var t=localStorage.getItem('pixaprompt-theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pixa Prompt - AI Prompts for Image Generation, Marketing & More</title>
+<meta name="description" content="Discover useful AI prompts for image generation, photography, marketing, coding, business and more." />
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo"><span class="brand-mark">P</span> Pixa Prompt</a>
+    <div class="navbar__links" id="navLinks">
+      <a href="index.html" class="active">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="categories.html">Categories</a>
+      <a href="explore.html?favorites=1">Favorites</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="navbar__right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme"><span class="icon-sun">☀️</span><span class="icon-moon">🌙</span></button>
+      <button class="navbar__toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero__content">
+    <h1 class="hero__title">Pixa <span class="grad">Prompt</span></h1>
+    <p class="hero__tagline">Find the perfect AI prompt.</p>
+
+    <form class="hero__search" id="heroSearchForm">
+      <input type="text" id="heroSearchInput" placeholder="Search AI prompts..." aria-label="Search AI prompts" />
+      <button type="submit" class="btn btn--primary">Search</button>
+    </form>
+  </div>
+</header>
+
+<main>
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section__head">
+        <div><h2>Explore Prompts</h2></div>
+        <a href="explore.html" class="link-more">View all →</a>
+      </div>
+      <div class="prompt-grid" id="exploreGrid">
+        <div class="loading">Loading prompts…</div>
+      </div>
+      <div style="text-align:center; margin-top:30px;">
+        <button class="btn btn--ghost" id="exploreMoreBtn" style="display:none;">Show More</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__mini">
+      <div class="footer__brand-mini">
+        <div class="navbar__logo"><span class="brand-mark">P</span> Pixa Prompt</div>
+        <p>Discover and copy powerful AI prompts.</p>
+      </div>
+      <nav class="footer__links-mini">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="categories.html">Categories</a>
+        <a href="explore.html?favorites=1">Favorites</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Pixa Prompt. All rights reserved.</span>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/favorites.js"></script>
+<script src="js/prompts.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.getElementById('navToggle').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('is-open');
+  });
+</script>
+<nav class="bottom-nav" aria-label="Primary">
+  <a href="index.html" class="bottom-nav__item" data-page="index.html">
+    <span class="bottom-nav__icon">🏠</span><span class="bottom-nav__label">Home</span>
+  </a>
+  <a href="explore.html" class="bottom-nav__item" data-page="explore.html">
+    <span class="bottom-nav__icon">🧭</span><span class="bottom-nav__label">Explore</span>
+  </a>
+  <button type="button" class="bottom-nav__item" id="bottomNavSearch" aria-label="Search prompts">
+    <span class="bottom-nav__icon">🔍</span><span class="bottom-nav__label">Search</span>
+  </button>
+  <a href="categories.html" class="bottom-nav__item" data-page="categories.html">
+    <span class="bottom-nav__icon">🗂️</span><span class="bottom-nav__label">Category</span>
+  </a>
+  <a href="about.html" class="bottom-nav__item" data-page="about.html">
+    <span class="bottom-nav__icon">ℹ️</span><span class="bottom-nav__label">About</span>
+  </a>
+</nav>
+
+<script src="js/theme.js"></script>
+<script src="js/bottom-nav.js"></script>
+</body>
+</html>

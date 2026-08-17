@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){try{var t=localStorage.getItem('pixaprompt-theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Privacy Policy — Pixa Prompt</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo"><span class="brand-mark">P</span> Pixa Prompt</a>
+    <div class="navbar__links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="categories.html">Categories</a>
+      <a href="explore.html?favorites=1">Favorites</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="navbar__right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme"><span class="icon-sun">☀️</span><span class="icon-moon">🌙</span></button>
+      <button class="navbar__toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-header"><div class="container"><h1>Privacy Policy</h1></div></header>
+
+<main class="container" style="max-width:720px; padding:30px 24px 100px; color:var(--text-dim);">
+  <p style="margin-bottom:16px;">Pixa Prompt does not require an account to browse or use the site. Favorites are stored locally in your browser (localStorage) and are never sent to our servers.</p>
+  <p style="margin-bottom:16px;">This is a static site. Prompt data is stored in a JSON file served alongside the site — no database, no server. No personal data is collected from visitors beyond standard, anonymized web analytics if enabled.</p>
+  <p>For questions about this policy, contact hello@pixaprompt.com.</p>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__mini">
+      <div class="footer__brand-mini">
+        <div class="navbar__logo"><span class="brand-mark">P</span> Pixa Prompt</div>
+        <p>Discover and copy powerful AI prompts.</p>
+      </div>
+      <nav class="footer__links-mini">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="categories.html">Categories</a>
+        <a href="explore.html?favorites=1">Favorites</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Pixa Prompt. All rights reserved.</span>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('navToggle').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('is-open');
+  });
+</script>
+<nav class="bottom-nav" aria-label="Primary">
+  <a href="index.html" class="bottom-nav__item" data-page="index.html">
+    <span class="bottom-nav__icon">🏠</span><span class="bottom-nav__label">Home</span>
+  </a>
+  <a href="explore.html" class="bottom-nav__item" data-page="explore.html">
+    <span class="bottom-nav__icon">🧭</span><span class="bottom-nav__label">Explore</span>
+  </a>
+  <button type="button" class="bottom-nav__item" id="bottomNavSearch" aria-label="Search prompts">
+    <span class="bottom-nav__icon">🔍</span><span class="bottom-nav__label">Search</span>
+  </button>
+  <a href="categories.html" class="bottom-nav__item" data-page="categories.html">
+    <span class="bottom-nav__icon">🗂️</span><span class="bottom-nav__label">Category</span>
+  </a>
+  <a href="about.html" class="bottom-nav__item" data-page="about.html">
+    <span class="bottom-nav__icon">ℹ️</span><span class="bottom-nav__label">About</span>
+  </a>
+</nav>
+
+<script src="js/theme.js"></script>
+<script src="js/bottom-nav.js"></script>
+</body>
+</html>
